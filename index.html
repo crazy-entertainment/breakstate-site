@@ -74,12 +74,12 @@
 </head>
 <body>
 <main class="games">
-  <section class="game" id="breakstate" data-releases="releases.json" data-exe="Breakstate.exe">
+  <section class="game" id="breakstate" data-release="breakstate" data-exe="Breakstate.exe">
     <div class="backdrop" style="background-image: url('art/breakstate.jpg')" aria-hidden="true"></div>
     <div class="content">
       <h1>Breakstate</h1>
       <p class="version">&nbsp;</p>
-      <p class="actions"><a class="download" href="Breakstate.zip" download>Download for Windows</a><span class="size"></span></p>
+      <p class="actions"><a class="download" download>Download for Windows</a><span class="size"></span></p>
       <p class="how">Unzip and run <b>Breakstate.exe</b>.</p>
       <p class="legal">Unauthorized distribution will be prosecuted and met with legal actions.</p>
     </div>
@@ -120,26 +120,44 @@
     probe.onerror = function () { art.classList.add("missing"); art.style.backgroundImage = ""; };
     probe.src = url;
   });
-  // latest build, date and size from each game's releases.json; the zip it names sits beside that file and may
-  // redirect to the game's GitHub release, so its size comes from releases.json rather than from the zip
+  // latest build, date and size per game: from its GitHub release in this site's repository (data-release) when it has
+  // one, else from its releases.json; the game sections without a release still load their zip from this site
+  var releaseApi = "https://api.github.com/repos/crazy-entertainment/breakstate-site/releases/tags/";
   document.querySelectorAll(".game").forEach(function (game) {
     var version = game.querySelector(".version"), link = game.querySelector("a.download"), size = game.querySelector(".size");
-    var releases = game.dataset.releases, folder = releases.slice(0, releases.lastIndexOf("/") + 1);
-    var showSize = function (bytes) { if (bytes > 0) size.textContent = "ZIP · " + Math.round(bytes / 1048576).toLocaleString("en") + " MB"; };
-    fetch(releases + "?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (history) {
+    var show = function (build, date, href, bytes) {
+      link.setAttribute("href", href);
+      version.textContent = "Playtest Build " + build + " · " + date;
+      if (bytes > 0) size.textContent = "ZIP · " + Math.round(bytes / 1048576).toLocaleString("en") + " MB";
+    };
+    var json = function (r) { if (!r.ok) throw new Error(r.status); return r.json(); };
+    // the newest <Name>-<build>.zip asset of the game's release
+    var fromRelease = function (tag) {
+      return fetch(releaseApi + tag, { cache: "no-store" }).then(json).then(function (release) {
+        var latest = null;
+        (release.assets || []).forEach(function (asset) {
+          var match = /-(\d+)\.zip$/.exec(asset.name);
+          if (match && (!latest || Number(match[1]) > latest.build)) latest = { build: Number(match[1]), asset: asset };
+        });
+        if (!latest) throw new Error("empty");
+        show(latest.build, latest.asset.updated_at.slice(0, 10), latest.asset.browser_download_url, latest.asset.size);
+      });
+    };
+    // the newest entry of the game's releases.json; its zip sits beside that file (pages caches for 10 min: ?b busts it)
+    var fromHistory = function () {
+      var releases = game.dataset.releases, folder = releases.slice(0, releases.lastIndexOf("/") + 1);
+      return fetch(releases + "?t=" + Date.now(), { cache: "no-store" }).then(json).then(function (history) {
         var latest = (history.releases || []).slice().sort(function (a, b) { return b.build - a.build; })[0];
         if (!latest) throw new Error("empty");
-        var zip = history.zip ? folder + history.zip : link.getAttribute("href");
-        // cache buster, pages caches for 10 min
-        link.setAttribute("href", zip + "?b=" + latest.build);
-        version.textContent = "Playtest Build " + latest.build + " · " + latest.date;
-        if (latest.size > 0) return showSize(latest.size);
+        var zip = (history.zip ? folder + history.zip : link.getAttribute("href")) + "?b=" + latest.build;
+        show(latest.build, latest.date, zip, latest.size);
+        if (latest.size > 0) return;
         // an entry without a size: ask the zip, which answers only while it is served from this site
-        fetch(link.getAttribute("href"), { method: "HEAD", cache: "no-store" })
-          .then(function (r) { if (r.ok) showSize(Number(r.headers.get("Content-Length"))); }, function () {});
-      })
+        fetch(zip, { method: "HEAD", cache: "no-store" })
+          .then(function (r) { if (r.ok) show(latest.build, latest.date, zip, Number(r.headers.get("Content-Length"))); }, function () {});
+      });
+    };
+    (game.dataset.release ? fromRelease(game.dataset.release) : fromHistory())
       .catch(function () {
         version.textContent = "Coming soon";
         link.classList.add("unavailable");
