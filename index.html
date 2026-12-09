@@ -120,24 +120,25 @@
     probe.onerror = function () { art.classList.add("missing"); art.style.backgroundImage = ""; };
     probe.src = url;
   });
-  // latest build/date/size from each game's releases.json
+  // latest build, date and size from each game's releases.json; the zip it names sits beside that file and may
+  // redirect to the game's GitHub release, so its size comes from releases.json rather than from the zip
   document.querySelectorAll(".game").forEach(function (game) {
     var version = game.querySelector(".version"), link = game.querySelector("a.download"), size = game.querySelector(".size");
-    var bust = "?t=" + Date.now();
-    fetch(game.dataset.releases + bust, { cache: "no-store" })
+    var releases = game.dataset.releases, folder = releases.slice(0, releases.lastIndexOf("/") + 1);
+    var showSize = function (bytes) { if (bytes > 0) size.textContent = "ZIP · " + Math.round(bytes / 1048576).toLocaleString("en") + " MB"; };
+    fetch(releases + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (history) {
         var latest = (history.releases || []).slice().sort(function (a, b) { return b.build - a.build; })[0];
         if (!latest) throw new Error("empty");
+        var zip = history.zip ? folder + history.zip : link.getAttribute("href");
         // cache buster, pages caches for 10 min
-        link.setAttribute("href", link.getAttribute("href") + "?b=" + latest.build);
+        link.setAttribute("href", zip + "?b=" + latest.build);
         version.textContent = "Playtest Build " + latest.build + " · " + latest.date;
-        return fetch(link.getAttribute("href"), { method: "HEAD", cache: "no-store" });
-      })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        var bytes = Number(r.headers.get("Content-Length"));
-        if (bytes > 0) size.textContent = "ZIP · " + Math.round(bytes / 1048576).toLocaleString("en") + " MB";
+        if (latest.size > 0) return showSize(latest.size);
+        // an entry without a size: ask the zip, which answers only while it is served from this site
+        fetch(link.getAttribute("href"), { method: "HEAD", cache: "no-store" })
+          .then(function (r) { if (r.ok) showSize(Number(r.headers.get("Content-Length"))); }, function () {});
       })
       .catch(function () {
         version.textContent = "Coming soon";

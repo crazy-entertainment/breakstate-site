@@ -1,6 +1,47 @@
 {
-    "zip":  "Breakstate.zip",
+    "zip":  "Breakstate-12.zip",
     "releases":  [
+                     {
+                         "build":  12,
+                         "version":  "0.1.12+d756c63f",
+                         "date":  "2026-12-09",
+                         "commit":  "d756c63f",
+                         "sha256":  "886FB599453A87FA8610E1C4035B10080A217A678F0332A38103535D5CC69210",
+                         "size":  43060045,
+                         "signature":  "YZYoCcapDRTFr7rjHtbqQHwalIAfvRN3K/nSf+0XJCiMyI3pFNuIjVk1d0019qctyd5Icd7VWwLv+Sjm74SFKEiP9G6KZrcZVHGREOWFegWJUwyZN6dUH1IS9ZSUgxR+mOyLeMfG9y3gdC4bzaNc3VwEL2u2zaq91bkmMJdOt7c/aWO8pIyy7zZzd+Dr/i1VrPXQvV5p/aveOQYSrSb0hsryVK8hZ73cue6jVfWGAFQSu0ZL9fqlTojpzVgj5EG25gKkzsOlzyRxcxe1szBkjHpJ3D2NtLj0oquEl52NBtuzYsCi0bROL8UwnS5r0wkugzyfkCjeqYwAik3uuBcM39Jl5KqVDlHI+c34Gc3MjqkaGOmjviCmKUXoUsA7XcZJE+qsXzyZGT3L0ZohflAFo6UwcPwtKx2Y2pJJ+UeJJ3RS2gQOC//NLFz1oTaSPP7xxOKnCgs7LltLxdNKeXiS0CX5oHKIuKGKj/tbWqvL/Di3BgOX452kEK08/dvjZTan",
+                         "notes":  [
+                                       "Downloads now come from GitHub Releases; the game itself is unchanged."
+                                   ]
+                     },
+                     {
+                         "build":  11,
+                         "version":  "0.1.11+7e792d87",
+                         "date":  "2026-12-09",
+                         "commit":  "7e792d87",
+                         "sha256":  "EC5EE574C00179EF9845FED13E053408EBF8ADCAD7F4DF6DC5904524C175D649",
+                         "size":  43060015,
+                         "signature":  "GySN0jsXU4RJWBddWwEUZ3D6fPI5I1ohi/n8rZUxPV2s9w8XbIlxYoyrUpfDXWzHcyZzKbvslzNVzjqfjSCMIHtkhLqkFlJMx+e2HswGBGcOgqzK3CF9cGKvFj9irHURA4d2EdoBrMZ+srpBRDM7zlOxWAB0z65F+2FGVpIf3eOHV4K7ps5wx99YTUvW9xhJUXSfhLskgrHBZ9JLUwwStbB9Gf+TQv85EbWZHvYU1L8njNNhi1IIqyjDT4917nZ5TR8Kn5Nsor2MWncfVHShpqfUsKLhWTQ+muXFPpMsFplpC+oZ5iR1NIsB8zxbN9axi7PVpDaCdwSqS7cn/jELTMXj3Gyht43nKd5hgA4zmHV3V61cVIa/vLJrkwfbJSnMBszp+N+Fwq+Wx6haT7DQM+MPXcX+RYvpTy9PWByfdYxB/jbKeCkQ0i+6OISs+6eEnmgCM0ilWVxhSCUZcqyb7jFxxp3P9T3ef5/t8HgHf9x7pzdH6Rw5CYs7x5VDOR91",
+                         "notes":  [
+                                       "Clear message while the servers are being updated.",
+                                       "All-servers-busy message instead of an error.",
+                                       "Matchmaking now runs on its own server."
+                                   ]
+                     },
+                     {
+                         "build":  10,
+                         "version":  "0.1.10+467cabed",
+                         "date":  "2026-12-09",
+                         "commit":  "467cabed",
+                         "sha256":  "3723C996754C201B7D3A292B39113B8B7E539FEAE01DA9B663922ABED9800CF4",
+                         "size":  43059814,
+                         "signature":  "oM09UOm8MwiHwnSMQu5ged5NOhAJvxV8z7CQ9bMfnLYaYMc0l7TV9KLla72+qqPcieTrD2NfMQJzDZIjl04Ih/e4KD+4D7/x9p4MBhr+XJIvbzR0zB+ceV3s5+lx0Nu1zjQvghBWbBHmk1+IDw+wB5pGTHznQfs9YIWzRYCYv1j5P7RgPdDsWCY1GTh/hiqrxyi8Ys7kixFPeXULWhElByEEBnxkXzU4EzShohhigQCyqZfao6KmjxlT/ssjx+UMuJf4+1j15ikiEJ1ETUYrGsyAsq37FDEqQIy9heLof99ML/z/oNX0n2B9qf6e0W+YdQ3sNi5ADMGppbc9N2x9akCdst9LM0cMwglIIm2NrmDFh9Cm4ZZdKrJ/VE84KvgQSKpEEk8vdKtMtL47WB2mVgGeCZR7v93Nn/EEtqCZY1FCJxT8q01I8cK2Lrb1HiIDQ5vZwreuUO/rPANXBOg6oy96IvpMsY4t9Tffltw0zrstPeMTnIGl61dMnI4srwWe",
+                         "notes":  [
+                                       "Keep the site\u0027s first commit when publishing.",
+                                       "Trigger source as weapon data; shots carry no item reference.",
+                                       "Modular gunshot sound with world acoustics and acoustic lab.",
+                                       "Add host migration slowdown and resume countdown."
+                                   ]
+                     },
                      {
                          "build":  9,
                          "version":  "0.1.9+5a61a5d8",
